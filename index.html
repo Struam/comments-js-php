@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Отзывы — Добавить отзыв</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .review-card + .review-card {margin-top: 1rem; }
+    .file-list { font-size: 0.9rem; }
+    .review-img {max-width: 50px; cursor: zoom-in;}
+    @media (min-width: 992px) {
+      .form-column { max-width: 720px; }
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <main class="container py-5">
+    <header class="mb-4">
+      <h1 class="h3 mb-0">Отзывы посетителей</h1>
+      <p class="text-muted mb-0">Здесь отображаются оставленные отзывы. Вы можете оставить свой отзыв.</p>
+    </header>
+    <div class="row g-4">
+      <section class="col-12 col-lg-7">
+        <h2 class="h5">Оставленные отзывы</h2>
+        <div id="reviewsList" class="mt-3">
+        </div>
+      </section>
+
+      <aside class="col-12 col-lg-5">
+        <div class="card form-column">
+          <div class="card-body">
+            <h2 class="h5 card-title">Добавить отзыв</h2>
+            <form id="reviewForm" class="needs-validation" novalidate enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Ф.И.О.</label>
+                <input type="text" class="form-control" id="fullName" name="full_name" required maxlength="255" placeholder="Иван Иванов">
+                <div class="invalid-feedback">Пожалуйста, укажите Ф.И.О.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="example@example.com">
+                <div class="invalid-feedback">Пожалуйста, укажите корректный email.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="categories" class="form-label">Категории</label>
+                <select class="form-select" id="categories" name="categories[]" required multiple aria-describedby="categoriesHelp">
+                </select>
+                <div id="categoriesHelp" class="form-text">Удерживайте Ctrl (Cmd) для выбора нескольких категорий.</div>
+                <div class="invalid-feedback">Пожалуйста, выберите хотя бы одну категорию.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="text" class="form-label">Текст отзыва</label>
+                <textarea class="form-control" id="text" name="text" rows="4" required maxlength="5000" placeholder="Ваш отзыв..."></textarea>
+                <div class="invalid-feedback">Пожалуйста, напишите текст отзыва.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="files" class="form-label">Прикрепить файлы (необязательно)</label>
+                <input class="form-control" type="file" id="files" name="files[]" multiple accept="image/*">
+                <div class="form-text">Можно прикреплять несколько файлов - только изображения.</div>
+              </div>
+
+              <div class="mb-3 small text-muted">Все поля кроме файлов обязательны для заполнения.</div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+              </div>
+            </form>
+
+            <div id="formAlert" class="mt-3" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/index.js"></script>
+
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0">
+        <button type="button" class="btn-close btn-close-white ms-auto me-2 mt-2" data-bs-dismiss="modal" aria-label="Close"></button>
+        <img id="modalImage" src="" class="img-fluid rounded shadow" alt="Просмотр изображения">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
